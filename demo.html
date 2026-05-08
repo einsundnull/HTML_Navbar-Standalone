@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navbar Module — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./navbar.css" />
+  <style>
+    /* ── Demo-Controls ─────────────────────────────── */
+    .demo-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #1a2130;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 1000;
+      font-family: 'Figtree', sans-serif;
+    }
+    .demo-bar span {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      white-space: nowrap;
+    }
+    .demo-btn {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .demo-btn:hover   { background: rgba(255,255,255,0.08); color: #fff; }
+    .demo-btn.active  { background: #4d7aa0; border-color: #4d7aa0; color: #fff; }
+    .demo-content {
+      padding: 40px 32px 120px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .demo-content h1 {
+      font-size: 28px; font-weight: 600; color: #0d1117; margin-bottom: 8px;
+    }
+    .demo-content p  { color: #6b7685; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+    .demo-section    { margin-bottom: 32px; }
+    .demo-section h2 { font-size: 13px; font-weight: 600; color: #9aa3af; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+    .demo-card {
+      background: #fff;
+      border: 1px solid #e2e6eb;
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 14px;
+      color: #2d3540;
+      line-height: 1.6;
+    }
+    .demo-card code {
+      background: #f0f2f5; padding: 2px 6px; border-radius: 3px;
+      font-size: 12px; font-family: monospace;
+    }
+
+    /* ── Placeholder scroll content ─────────────────── */
+    .scroll-filler {
+      display: flex; flex-direction: column; gap: 16px; margin-top: 24px;
+    }
+    .scroll-card {
+      background: #fff; border: 1px solid #e2e6eb; border-radius: 8px;
+      padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start;
+    }
+    .scroll-card-img {
+      width: 48px; height: 48px; border-radius: 8px;
+      background: linear-gradient(135deg, #dde4ed, #8fa9c0);
+      flex-shrink: 0;
+    }
+    .scroll-card-text h3 { font-size: 15px; font-weight: 600; color: #0d1117; margin-bottom: 4px; }
+    .scroll-card-text p  { font-size: 13px; color: #6b7685; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar wird per JS injiziert -->
+
+<div class="demo-content" id="demo-content">
+  <div class="demo-section">
+    <h1 id="demo-title">Navbar Module Demo</h1>
+    <p id="demo-desc">Unauthentifizierter Zustand — Anmelden/Registrieren-Buttons sichtbar.</p>
+  </div>
+
+  <div class="demo-section">
+    <h2>Einbindung (Mindest-Setup)</h2>
+    <div class="demo-card">
+      <code>&lt;link rel="stylesheet" href="navbar.css"&gt;</code><br>
+      <code>&lt;script src="navbar-config.js"&gt;&lt;/script&gt;</code><br>
+      <code>&lt;script src="navbar-stubs.js"&gt;&lt;/script&gt;</code><br>
+      <code>&lt;script src="navbar.js"&gt;&lt;/script&gt;</code><br><br>
+      Dann im eigenen JS:<br>
+      <code>Navbar.init('pageName', { user: { uid: '123', name: 'Max', role: 'teacher' } });</code>
+    </div>
+  </div>
+
+  <div class="demo-section">
+    <h2>Scroll-Test</h2>
+    <div class="scroll-filler" id="scroll-filler"></div>
+  </div>
+</div>
+
+<!-- Demo-Controls (unten) -->
+<div class="demo-bar">
+  <span>Zustand:</span>
+  <button class="demo-btn active" id="btn-unauth"   onclick="switchState('unauth')">Unauthentifiziert</button>
+  <button class="demo-btn"        id="btn-teacher"  onclick="switchState('teacher')">Teacher</button>
+  <button class="demo-btn"        id="btn-student"  onclick="switchState('student')">Student</button>
+  <button class="demo-btn"        id="btn-admin"    onclick="switchState('admin')">Admin</button>
+</div>
+
+<script src="./navbar-config.js"></script>
+<script src="./navbar-stubs.js"></script>
+<script src="./navbar.js"></script>
+<script>
+/* ── Demo: Mock-Daten ────────────────────────────── */
+var DEMO_USERS = {
+  teacher: { uid: 'teacher-demo-001', name: 'Maria Huber',   role: 'teacher' },
+  student: { uid: 'student-demo-001', name: 'Jonas Müller',  role: 'student' },
+  admin:   { uid: 'admin-demo-001',   name: 'Admin User',    role: 'admin'   }
+};
+
+var DEMO_DESCRIPTIONS = {
+  unauth:  'Unauthentifizierter Zustand — Anmelden/Registrieren-Buttons sichtbar.',
+  teacher: 'Teacher-Session — Hamburger mit vollständigem Menü, Wallet-Badge.',
+  student: 'Student-Session — Hamburger mit Schüler-Menü, Wallet-Badge.',
+  admin:   'Admin-Session — Hamburger mit vereinfachtem Admin-Menü.'
+};
+
+/* ── Navbar aufbauen ─────────────────────────────── */
+function buildNavbar(state) {
+  /* Altes Navbar entfernen */
+  var old = document.getElementById('main-navbar');
+  if (old) { old.remove(); }
+  var oldSubBar = document.getElementById('navbar-subbar');
+  if (oldSubBar) { oldSubBar.remove(); }
+  var oldOverlay = document.getElementById('navbar-drawer-overlay');
+  if (oldOverlay) { oldOverlay.remove(); }
+  var oldDrawer = document.getElementById('navbar-dropdown');
+  if (oldDrawer) { oldDrawer.remove(); }
+  document.body.classList.remove('overlay-open');
+
+  /* Zustand beschreiben */
+  var titleEl = document.getElementById('demo-title');
+  var descEl  = document.getElementById('demo-desc');
+  if (titleEl) { titleEl.textContent = 'Demo: ' + state.charAt(0).toUpperCase() + state.slice(1); }
+  if (descEl)  { descEl.textContent = DEMO_DESCRIPTIONS[state] || ''; }
+
+  if (state === 'unauth') {
+    Navbar.init('landing', {
+      loginBtn:  { label: 'Anmelden',     onClick: function() { alert('Login geklickt'); } },
+      signupBtn: { label: 'Registrieren', onClick: function() { alert('Signup geklickt'); } }
+    });
+  } else {
+    var user = DEMO_USERS[state];
+    Navbar.init(state, { user: user });
+  }
+}
+
+/* ── State-Switch ────────────────────────────────── */
+function switchState(state) {
+  var btns = document.querySelectorAll('.demo-btn');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.remove('active');
+  }
+  var activeBtn = document.getElementById('btn-' + state);
+  if (activeBtn) { activeBtn.classList.add('active'); }
+  buildNavbar(state);
+}
+
+/* ── Scroll-Filler ────────────────────────────────── */
+var filler = document.getElementById('scroll-filler');
+if (filler) {
+  var labels = ['Ski Grundkurs', 'Paragliding Intro', 'Snowboard Advanced',
+                'Telemark Workshop', 'Klettern Einsteiger', 'Tauchen Open Water',
+                'Langlauf Technik', 'Ski Tiefschnee'];
+  for (var fi = 0; fi < labels.length; fi++) {
+    var card = document.createElement('div');
+    card.className = 'scroll-card';
+    card.innerHTML =
+      '<div class="scroll-card-img"></div>' +
+      '<div class="scroll-card-text">' +
+        '<h3>' + labels[fi] + '</h3>' +
+        '<p>Scroll nach unten, um das Hide-on-scroll-Verhalten der Navbar zu testen.</p>' +
+      '</div>';
+    filler.appendChild(card);
+  }
+}
+
+/* ── Start ───────────────────────────────────────── */
+buildNavbar('unauth');
+</script>
+</body>
+</html>
