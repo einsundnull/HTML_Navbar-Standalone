@@ -3,7 +3,7 @@
 # Für Navbar HTML
 
 # === 1. Konfiguration ===
-PROJEKT_PFAD="C:\Users\pc\Documents\Phoenix Code\navbar-module"
+PROJEKT_PFAD="C:\Users\pc\Documents\Phoenix Code\chat-module"
 GITHUB_URL="https://github.com/einsundnull/HTML_Navbar-Standalone.git"
 
 echo "🚀 Starte Git Deployment für Navbar Module..."
